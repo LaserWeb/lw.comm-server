@@ -19,7 +19,7 @@
     "node-hid": "2.1.1",
     "node-static": "*",
     "request": "*",
-    "serialport": "9.x",
+    "serialport": "^12.0.0",
     "socket.io": "4.x",
     "ws": "8.x"
   },
