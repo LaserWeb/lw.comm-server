@@ -129,9 +129,18 @@ var featuresNone = {
     aAxes: false
 };
 
-exports.get = function (firmware) {
+exports.get = function (firmware, version) {
     switch (firmware) {
         case 'grbl':
+            if (version && version.indexOf('0.') === 0) {
+                var f = {};
+                for (var key in featuresGrbl) {
+                    f[key] = featuresGrbl[key];
+                }
+                f.feedOverride = false;
+                f.spindleOverride = false;
+                return f;
+            }
             return featuresGrbl;
         case 'smoothie':
             return featuresSmoothie;
