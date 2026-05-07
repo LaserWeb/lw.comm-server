@@ -25376,10 +25376,7 @@ let Com = class Com extends _react2.default.Component {
             dispatch((0, _com.setComAttrs)({ firmware: firmware, firmwareVersion: fVersion && fVersion.toString() }));
             _commandHistory2.default.write('Firmware ' + firmware + ' ' + fVersion + ' detected', _commandHistory2.default.SUCCESS);
             if (firmware === 'grbl' && parseFloat(fVersion) < 1.1) {
-                _commandHistory2.default.error('Grbl version too old -> YOU MUST INSTALL AT LEAST GRBL 1.1e');
-                socket.emit('closePort', 1);
-                machineConnected = false;
-                //console.log('GRBL < 1.1 not supported!');
+                _commandHistory2.default.write('Grbl ' + fVersion + ' has limited support (upgrade to 1.1+ for full features)', _commandHistory2.default.WARN);
             }
         });
 
